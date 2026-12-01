@@ -11,3 +11,7 @@ description: odoo task-routing and planning skill that decides which odoo skill 
 3. Prefer slim local rules + `skills/odoo-invariants.md` for stable syntax; use `odoo-codemode` for research when available.
 4. When mcp-code unavailable: load the target domain skill files (full pattern libraries are kept on purpose).
 5. Do not strip skills/rules for token savings — select what to Read instead.
+
+## Token budget
+Follow `skills/odoo-token-budget.md`. Online: prefer mcp-code compact helpers before opening pattern files. Offline: Grep then Read at most one versioned file + one domain pattern from this skill.
+

@@ -1,18 +1,19 @@
 ---
 name: odoo-development
-description: Odoo development plugin for backend, frontend, migration, security, testing, functional, and troubleshooting. Prefer slim local rules plus odoo-codemode for research; keep full skills for offline code generation.
+description: Odoo development plugin for backend, frontend, migration, security, testing, functional, and troubleshooting. Token-budget routing with mcp-code online and full skills offline.
 ---
 
 # Odoo Development
 
 ## Router (token-first, offline-safe)
-1. Follow `skills/odoo-version-router.md` (pin **16–20**, one version file max).
+1. Follow `skills/odoo-token-budget.md` + `skills/odoo-version-router.md` (pin **16–20**).
 2. Prefer slim rules + `skills/odoo-invariants.md` for stable syntax.
-3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` (compact helpers, pinned `version`).
-4. When mcp-code is **unavailable**: use full local skills (versioned `*-{N}.md` + domain pattern files) so agents can still generate correct code. Do not skip skills offline.
+3. **Online:** `odoo-codemode` → `codemode_search` → 1–2× `codemode_execute` (`odoo.compact.*`, pinned `version`). Keep fat skills closed unless needed.
+4. **Offline:** use full local skills (≤1 versioned `*-{N}.md` + ≤1 domain pattern). Grep before whole-file Read.
 5. Never invent fields, XML IDs, groups, or dependencies when MCP can confirm them.
+6. Shortcut command: `/odoo-brief`.
 
-## Skills (keep these — selective Read, do not strip)
+## Skills (keep — selective Read)
 - `skills/odoo-backend/SKILL.md` — Python/ORM/manifests/controllers
 - `skills/odoo-functional/SKILL.md` — named apps (sale, stock, accounting, …)
 - `skills/odoo-owl/SKILL.md` — OWL/JS/assets/QWeb
@@ -21,8 +22,10 @@ description: Odoo development plugin for backend, frontend, migration, security,
 - `skills/odoo-testing/SKILL.md` — tests / performance
 - `skills/odoo-troubleshooting/SKILL.md` — tracebacks / load errors
 - `skills/odoo-orchestrator/SKILL.md` — only when domain is ambiguous
+- `skills/odoo-token-budget.md` — hard read/tool budget
 
-## Rules (always keep — selective by glob, never delete)
+## Rules (keep — globbed; token-budget always on)
+- `rules/odoo-token-budget.mdc` — alwaysApply token ceiling
 - `rules/odoo-core.mdc` — Python / manifests / ORM
 - `rules/odoo-views-security.mdc` — XML views, ACL, `ir.rule`
 - `rules/odoo-owl.mdc` — JS/OWL/assets

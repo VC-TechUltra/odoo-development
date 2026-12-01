@@ -23,3 +23,7 @@ description: odoo backend patterns for models, fields, computed logic, onchange,
 - `skills/odoo-backend/xml-view-patterns.md`
 - `skills/odoo-backend/module-generation-example.md`
 - `skills/odoo-backend/common-module-templates.md`
+
+## Token budget
+Follow `skills/odoo-token-budget.md`. Online: prefer mcp-code compact helpers before opening pattern files. Offline: Grep then Read at most one versioned file + one domain pattern from this skill.
+

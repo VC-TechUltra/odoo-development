@@ -10,3 +10,7 @@ description: odoo troubleshooting patterns for tracebacks, runtime failures, xml
 2. Read the traceback first; map to module/view/XML ID.
 3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` to confirm source/schema before fixing.
 4. When mcp-code unavailable: use `odoo-troubleshooting-guide.md`, `error-handling-patterns.md`, `logging-debugging-patterns.md`, `context-environment-patterns.md`.
+
+## Token budget
+Follow `skills/odoo-token-budget.md`. Online: prefer mcp-code compact helpers before opening pattern files. Offline: Grep then Read at most one versioned file + one domain pattern from this skill.
+

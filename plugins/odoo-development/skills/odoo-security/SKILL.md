@@ -11,3 +11,7 @@ description: odoo security patterns for acl, record rules, groups, portal access
 3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.security`).
 4. When mcp-code unavailable: Read `odoo-security-guide-{version}.md` plus helpers (`multi-company-patterns.md`, `portal-access-patterns.md`, `input-validation-schema.md`).
 5. Never invent groups, ACLs, or XML IDs when MCP can confirm them.
+
+## Token budget
+Follow `skills/odoo-token-budget.md`. Online: prefer mcp-code compact helpers before opening pattern files. Offline: Grep then Read at most one versioned file + one domain pattern from this skill.
+

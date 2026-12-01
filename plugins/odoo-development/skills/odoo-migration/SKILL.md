@@ -10,3 +10,7 @@ description: odoo migration and version-routing guidance for version-specific mo
 2. Prefer `skills/odoo-invariants.md` for stable syntax deltas.
 3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.compare_versions`).
 4. When mcp-code unavailable: Read `odoo-version-knowledge-{version}.md` and hop files `{from}-{to}.md`, plus `data-migration-patterns.md` / `odoo-editions.md`.
+
+## Token budget
+Follow `skills/odoo-token-budget.md`. Online: prefer mcp-code compact helpers before opening pattern files. Offline: Grep then Read at most one versioned file + one domain pattern from this skill.
+

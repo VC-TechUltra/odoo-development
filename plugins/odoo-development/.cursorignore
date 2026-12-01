@@ -1,0 +1,6 @@
+﻿# Maintainer / benchmark artifacts — keep out of default agent context
+evaluation/
+WEEKLY_KNOWLEDGE_REVIEW.md
+scripts/knowledge_gap_analyzer.py
+scripts/**/__pycache__/
+**/*.pyc

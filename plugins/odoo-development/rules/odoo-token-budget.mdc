@@ -1,0 +1,12 @@
+---
+description: Hard token budget for Odoo work — selective skill reads and compact mcp-code. Applies to all chats using this plugin.
+alwaysApply: true
+---
+
+# Odoo Token Budget
+
+- Pin **one** version (16–20). Follow `skills/odoo-token-budget.md`.
+- Cheap path: glob **rules** + `skills/odoo-invariants.md`.
+- **Online:** `codemode_search` → **1–2** `codemode_execute` with `odoo.compact.*`; compact results only.
+- **Offline:** Read ≤1 versioned skill + ≤1 domain pattern; Grep before full-file Read.
+- Do **not** load `*-all.md` or every version file. Do **not** delete skills/rules.

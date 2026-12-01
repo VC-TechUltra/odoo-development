@@ -11,3 +11,7 @@ description: odoo frontend and owl patterns for components, assets, qweb, widget
 3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.frontend_brief` / `owl_components`).
 4. When mcp-code unavailable: Read `odoo-owl-components-{version}.md` plus helpers (`assets-bundling-patterns.md`, `qweb-template-patterns.md`, `widget-field-patterns.md`).
 5. Never invent OWL hooks or service names when MCP can confirm them.
+
+## Token budget
+Follow `skills/odoo-token-budget.md`. Online: prefer mcp-code compact helpers before opening pattern files. Offline: Grep then Read at most one versioned file + one domain pattern from this skill.
+

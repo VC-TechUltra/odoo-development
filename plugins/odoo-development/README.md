@@ -1,11 +1,11 @@
-# Odoo Development Cursor Plugin
+﻿# Odoo Development Cursor Plugin
 
 Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, hooks, and MCP-code-first workflows.
 
 ## How to use
 
 **Commands** (run in Agent Chat / Cmd+K):
-- Type `/odoo-version`, `/odoo-plan`, `/odoo-review`, `/odoo-module`, `/odoo-migrate`, `/odoo-fix-traceback`, `/odoo-owl`, `/odoo-security`, or `/odoo-test` in chat
+- Type `/odoo-brief` (token-saving), `/odoo-version`, `/odoo-plan`, `/odoo-review`, `/odoo-module`, `/odoo-migrate`, `/odoo-fix-traceback`, `/odoo-owl`, `/odoo-security`, or `/odoo-test`
 - Or press `Ctrl+Shift+P` (Cmd+Shift+P on Mac) and type `odoo` to see commands
 
 **Skills** (apply automatically or invoke manually):
@@ -13,7 +13,8 @@ Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, ho
 - Or mention Odoo in your request—the agent will use relevant skills
 
 **Rules** (apply when editing matching files):
-- Edit `.py`, `.xml`, `.js`, tests, controllers, migrations — globbed rules apply automatically (`odoo-core`, `odoo-views-security`, `odoo-owl`, `odoo-http`, `odoo-tests`, `odoo-upgrade`)
+- `odoo-token-budget` always applies (selective Reads / compact mcp-code)
+- Edit `.py`, `.xml`, `.js`, tests, controllers, migrations — globbed rules apply (`odoo-core`, `odoo-views-security`, `odoo-owl`, `odoo-http`, `odoo-tests`, `odoo-upgrade`)
 
 ## Included capabilities
 - Skills for backend, security, migration, OWL, testing, troubleshooting, functional flows, and orchestration
@@ -35,7 +36,7 @@ Validate that `Read:` references used in command docs resolve to real files:
 
 **Active (default):** `odoo-codemode` at `${ODOO_MCP_CODE_URL}` → `http://127.0.0.1:8090/mcp-code`
 
-Use `codemode_search` then `codemode_execute` for compact multi-step research (schema, XML IDs, source, overrides). Prefer slim local rules/skills for stable syntax so common edits skip an MCP roundtrip.
+Use `codemode_search` then 1–2× `codemode_execute` with `odoo.compact.*` for compact research (schema, XML IDs, source, overrides). Prefer slim local rules + `skills/odoo-invariants.md` so common edits skip an MCP roundtrip. Hard budget: `skills/odoo-token-budget.md`.
 
 **Disabled by default:** full `odoo-knowledge` at `${ODOO_MCP_URL}` → `http://127.0.0.1:8090/mcp`
 
@@ -102,4 +103,5 @@ With `pluginRoot: "plugins"` and `source: "odoo-development"`, Cursor discovers 
 ## Maintainer-only
 
 Benchmark/evaluation assets live under evaluation/ and scripts/knowledge_gap_analyzer.py. See MAINTAINER.md. Agents should ignore them during normal Odoo work.
+
 
