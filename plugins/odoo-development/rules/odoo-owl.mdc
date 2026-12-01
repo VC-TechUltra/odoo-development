@@ -1,5 +1,5 @@
 ---
-description: Odoo frontend and OWL standards for static/src JS/TS/XML/SCSS across versions 16-20.
+description: Odoo OWL/JS/XML frontend standards for static/src across versions 16-20 — module pragma, useService, registry, assets, OWL 2 vs 3-era.
 globs: ["**/static/src/**/*.js", "**/static/src/**/*.ts", "**/static/src/**/*.xml", "**/static/src/**/*.scss"]
 alwaysApply: false
 ---
@@ -7,18 +7,31 @@ alwaysApply: false
 # Odoo OWL Rule
 
 ## Version pin
-- Detect version first (`${ODOO_VERSION}` or nearest `__manifest__.py`). Primary: **16–20**.
-- Offline cheat-sheet: `skills/odoo-invariants.md`
-- OWL: v16–v18 OWL 2.x; v19–v20 OWL 3.x-era (stricter static props). (v14–15 limited / different.)
+- Detect `${ODOO_VERSION}` / `__manifest__.py`. Primary: **16–20**.
+- OWL map: **v16–v18** OWL 2.x; **v19–v20** OWL 3.x-era (stricter props / lifecycle). Offline: `skills/odoo-invariants.md`.
 
-## Stable syntax (v16–v20)
-- `/** @odoo-module **/`
-- `import { Component, useState } from "@odoo/owl"`
-- `import { useService } from "@web/core/utils/hooks"` (not `@odoo/owl`) — confirmed `web/static/src/core/utils/hooks.js` on **v16–v20**
-- `import { registry } from "@web/core/registry"` for actions / systray / services
-- Register assets under `web.assets_backend` (or website bundles) in `__manifest__.py`
-- Do not invent hooks (e.g. fictional `useVisible` / `useIntersectionObserver`)
+## Stable imports (verified v16–v20)
+- File pragma: `/** @odoo-module **/` when required by the series/bundler.
+- `import { Component, useState } from "@odoo/owl"` (adjust named imports to what the series exports).
+- Services: `import { useService } from "@web/core/utils/hooks"`
+  - Confirmed: `useService` lives in `web/static/src/core/utils/hooks.js` on **v16–v20**.
+  - Confirmed usage import `@web/core/utils/hooks` in addons (e.g. `board`) on **v16–v20**.
+- Registry: `import { registry } from "@web/core/registry"` for actions / systray / services / fields.
+- Do **not** invent hooks (`useVisible`, etc.).
 
-## Verify with MCP-code when needed
-- Prefer `codemode_search` → `codemode_execute` with pinned `version` (`odoo.compact.frontend_brief`, `owl_components`, `owl_templates`).
-- Keep components small; sanitize `t-esc`; do not expose secrets in templates.
+## Assets (all 16–20)
+- Register JS/XML/SCSS in `__manifest__.py` `assets` (typical backend: `web.assets_backend`).
+- Website / PoS use their bundles — confirm bundle name via mcp-code before inventing.
+
+## Series-specific frontend notes
+- **v16–v18:** OWL 2 patterns; patch/registry extensions common.
+- **v19–v20:** stricter `static props` / OWL 3-era APIs — re-check component APIs with mcp-code.
+- **v20:** some core addons also import `@web/owl2/*` compatibility helpers **in addition to** `@web/core/utils/hooks`. Prefer existing module patterns in the target version; do not mix randomly.
+
+## Templates
+- Prefer `t-esc` / safe outputs; avoid injecting unsanitized HTML.
+- Keep components small; no secrets in client templates.
+
+## Verify / offline
+- mcp-code: `odoo.compact.frontend_brief` (requires `goal`), `owl_components`, `owl_templates`.
+- Offline: `skills/odoo-owl/odoo-owl-components-{N}.md` (+ assets/qweb/widget helpers as needed).

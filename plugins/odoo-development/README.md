@@ -13,7 +13,7 @@ Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, ho
 - Or mention Odoo in your request—the agent will use relevant skills
 
 **Rules** (apply when editing matching files):
-- Edit `.py`, `.xml`, `.js` files—rules apply automatically
+- Edit `.py`, `.xml`, `.js`, tests, controllers, migrations — globbed rules apply automatically (`odoo-core`, `odoo-views-security`, `odoo-owl`, `odoo-http`, `odoo-tests`, `odoo-upgrade`)
 
 ## Included capabilities
 - Skills for backend, security, migration, OWL, testing, troubleshooting, functional flows, and orchestration

@@ -19,7 +19,7 @@ Verified via `odoo-codemode` against Community snapshots for **v16, v17, v18, v1
 | `useService` import | `@web/core/utils/hooks` | same | same | same | same (hooks.js) |
 | `SQL()` builder (`odoo.tools.SQL`) | **no** | available | recommended | recommended | recommended |
 | `_check_company_auto` | rare/manual | emerging | prefer | prefer | prefer |
-| OWL | 2.x | 2.x | 2.x | 3.x | 3.x (confirm via mcp-code) |
+| OWL | 2.x | 2.x | 2.x | 3.x-era | 3.x-era; some `@web/owl2/*` compat imports (confirm via mcp-code) |
 
 ## Backend
 - v16+: `from odoo.fields import Command` for x2many (tuples still work)
@@ -57,7 +57,7 @@ Shareable:
 - `import { useService } from "@web/core/utils/hooks"` — confirmed in `web/static/src/core/utils/hooks.js` on **v16–v20**
 - `import { registry } from "@web/core/registry"` for actions / systray / services
 - Typical backend assets: `web.assets_backend`
-- v16–v18: OWL 2.x; v19–v20: OWL 3.x-era (stricter `static props`) — do not invent hooks; confirm v20-specific APIs with mcp-code
+- v16–v18: OWL 2.x; v19–v20: OWL 3.x-era (stricter `static props`). v20 may also use `@web/owl2/*` compat helpers alongside `@web/core/utils/hooks` — do not invent hooks; confirm v20-specific APIs with mcp-code
 
 ## When to call MCP-code anyway
 - Model fields / relations / method overrides

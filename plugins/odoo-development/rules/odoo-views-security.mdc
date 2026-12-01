@@ -1,37 +1,48 @@
 ---
-description: Odoo XML views and security standards for versions 16-20. attrs/states, list vs tree, and ir.rule company_ids.
-globs: ["**/views/**/*.xml", "**/data/**/*.xml", "**/security/*.csv", "**/security/*.xml"]
+description: Odoo XML views, actions, and security standards for versions 16-20 — attrs/list/tree, xpath inherit, ACL CSV, ir.rule company_ids.
+globs: ["**/views/**/*.xml", "**/data/**/*.xml", "**/security/**/*.xml", "**/security/**/*.csv", "**/wizard/**/*.xml", "**/report/**/*.xml"]
 alwaysApply: false
 ---
 
 # Odoo Views and Security Rule
 
 ## Version pin
-- Detect version first (`${ODOO_VERSION}` or nearest `__manifest__.py`). Primary: **16–20**.
-- Offline cheat-sheet: `skills/odoo-invariants.md` (verified v16–v20 via mcp-code).
-- **v16:** `attrs`/`states` OK; `<tree>` and `view_mode` `tree,form` normal
-- **v17–v20:** no `attrs`/`states`; use `invisible="state == 'draft'"`; prefer `<list>` and `view_mode` `list,form`
+- Detect `${ODOO_VERSION}` / `__manifest__.py`. Primary: **16–20**.
+- Offline: `skills/odoo-invariants.md` + versioned security/view skills.
+
+## Views / actions by series (useful on each)
+| Topic | v16 | v17–v20 |
+|-------|-----|---------|
+| `attrs` / `states` | allowed | **removed** — use `invisible` / `readonly` / `required` expressions |
+| List root tag | `<tree>` common | prefer `<list>` |
+| `view_mode` | `tree,form` OK | prefer `list,form` |
+
+### Inherit / xpath (all 16–20)
+- Prefer `inherit_id` + xpath; keep `position` explicit (`inside`/`after`/`before`/`attributes`/`replace`).
+- Do not invent inherit XML IDs — confirm with mcp-code (`odoo.compact.view_xpaths`) or Grep.
+- Use `noupdate="1"` thoughtfully on security/data that admins may customize.
 
 ## ir.rule multi-company (v16–v20)
-Magic variable `company_ids` (not context key `allowed_company_ids`):
+Magic variable **`company_ids`** in `domain_force` (not context `allowed_company_ids`).
 
-```xml
-<field name="domain_force">[('company_id', 'in', company_ids)]</field>
-```
+Verified on Community `sale` rules for **v16–v19**:
+`[('company_id', 'in', company_ids)]`
 
-Shareable company:
+Shareable:
+`['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]`
 
-```xml
-<field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
-```
+- `allowed_company_ids` is **context-only**: `self.env.context.get('allowed_company_ids')`.
+- On **v20**, confirm the exact security file via mcp-code before copying paths; still do **not** invent `allowed_company_ids` inside `domain_force`.
 
-`allowed_company_ids` is only for business logic: `self.env.context.get('allowed_company_ids')`.
+## ACL CSV (all 16–20)
+Header:
+`id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink`
 
-## ACL CSV
-`id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink` — do not grant write/create/unlink to `base.group_user` by default.
+- Do not grant write/create/unlink to `base.group_user` by default.
+- Prefer dedicated groups; portal rules stay read-focused unless required.
 
 ## x2many writes
-- v16+: prefer `Command.create` / `link` / `set` / `unlink` / `delete` / `clear` (tuples still work)
+- v16+: prefer `Command.create` / `update` / `link` / `set` / `unlink` / `delete` / `clear`.
 
-## Verify with MCP-code when needed
-- Prefer `odoo-codemode` with pinned `version` (`codemode_execute`, `odoo.compact.security` / `view_xpaths`) before inventing XML IDs, groups, or inherit targets.
+## Verify
+`odoo-codemode` with pinned version: `odoo.compact.security`, `view_xpaths`. Offline: `skills/odoo-security/odoo-security-guide-{N}.md`.

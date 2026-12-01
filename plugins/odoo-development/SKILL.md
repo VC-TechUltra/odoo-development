@@ -22,5 +22,10 @@ description: Odoo development plugin for backend, frontend, migration, security,
 - `skills/odoo-troubleshooting/SKILL.md` — tracebacks / load errors
 - `skills/odoo-orchestrator/SKILL.md` — only when domain is ambiguous
 
-## Rules (always keep)
-- `rules/odoo-core.mdc`, `rules/odoo-views-security.mdc`, `rules/odoo-owl.mdc`, `rules/odoo-upgrade.mdc`
+## Rules (always keep — selective by glob, never delete)
+- `rules/odoo-core.mdc` — Python / manifests / ORM
+- `rules/odoo-views-security.mdc` — XML views, ACL, `ir.rule`
+- `rules/odoo-owl.mdc` — JS/OWL/assets
+- `rules/odoo-http.mdc` — controllers / routes
+- `rules/odoo-tests.mdc` — Python/JS tests
+- `rules/odoo-upgrade.mdc` — migrations / upgrades

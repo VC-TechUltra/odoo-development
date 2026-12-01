@@ -1,0 +1,32 @@
+---
+description: Odoo test standards for versions 16-20 — TransactionCase/HttpCase, Form helpers, tagging, and company-safe fixtures.
+globs: ["**/tests/**/*.py", "**/tests/**/*.js", "**/static/tests/**/*.js"]
+alwaysApply: false
+---
+
+# Odoo Tests Rule
+
+## Version pin
+- Detect `${ODOO_VERSION}` / `__manifest__.py`. Primary: **16–20**.
+- Base classes live in `odoo.tests.common` (e.g. `TransactionCase`) across these series — confirm helpers with mcp-code if unsure.
+
+## What to write (useful on every 16–20 target)
+- Prefer **small, module-local** tests that assert business outcomes.
+- Python: `TransactionCase` for ORM/workflows; `HttpCase` / browser tours only when UI must be proven.
+- Use `Form` helpers when testing onchanges/view-driven flows (API shape can vary — mirror neighboring tests in the same series).
+- Tag tests appropriately (`tagged`) so CI can select post-install / standard sets.
+- Multi-company: set up companies explicitly; do not assume single-company context.
+
+## Assertions / safety
+- Assert record state, not incidental implementation details.
+- Avoid unnecessary `sudo()` in tests unless testing access rights.
+- Do not rely on demo data that may be absent; create fixtures in the test.
+- Match version syntax under test (no `attrs` expectations on v17+ views, etc.).
+
+## JS/OWL QUnit (when editing static tests)
+- Follow existing addon `static/tests` patterns for the pinned series.
+- Import services/hooks the same way production code does (`@web/core/utils/hooks`).
+
+## Verify / offline
+- mcp-code: search neighboring test modules for patterns.
+- Offline: `skills/odoo-testing/odoo-test-patterns.md`, `end-to-end-examples.md`.
