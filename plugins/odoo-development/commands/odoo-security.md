@@ -14,11 +14,11 @@ Implement security for Odoo modules including ACLs, record rules, groups, and mu
 - List all models in the module
 - Identify which need access control
 
-### Step 2: Load Version-Specific Security Guide
+### Step 2: Prefer local rules, then skill or codemode
 
-```
-Read: skills/odoo-security/odoo-security-guide-{version}.md
-```
+- Slim rule: `rules/odoo-views-security.mdc` (`company_ids` in `ir.rule`)
+- Offline: Read: skills/odoo-security/odoo-security-guide-{version}.md
+- Research: `codemode_search` → `codemode_execute` for groups/XML IDs
 
 ### Step 3: Generate Security Files
 
@@ -32,7 +32,11 @@ access_my_model_manager,my.model.manager,model_my_model,base.group_system,1,1,1,
 
 ## Record Rules
 
-### Single Company
+### Multi-Company Rules
+
+**All versions** use `company_ids` in record rule domains:
+
+**v14-16:**
 ```xml
 <record id="my_model_comp_rule" model="ir.rule">
     <field name="name">my.model: multi-company</field>
@@ -41,7 +45,7 @@ access_my_model_manager,my.model.manager,model_my_model,base.group_system,1,1,1,
 </record>
 ```
 
-### Multi-company (v18+)
+**v17+ (same syntax):**
 ```xml
 <record id="my_model_comp_rule" model="ir.rule">
     <field name="name">my.model: multi-company</field>
@@ -49,6 +53,17 @@ access_my_model_manager,my.model.manager,model_my_model,base.group_system,1,1,1,
     <field name="domain_force">[('company_id', 'in', company_ids)]</field>
 </record>
 ```
+
+**For shareable records (optional company):**
+```xml
+<record id="my_model_comp_rule" model="ir.rule">
+    <field name="name">my.model: multi-company</field>
+    <field name="model_id" ref="model_my_model"/>
+    <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+</record>
+```
+
+**Note:** `company_ids` is the ir.rule magic variable. Do not confuse with `allowed_company_ids`, which is a context key for business logic.
 
 ## Security Groups
 
@@ -66,8 +81,8 @@ access_my_model_manager,my.model.manager,model_my_model,base.group_system,1,1,1,
 - Standard ACL patterns
 
 ### Odoo 17+
-- Enhanced multi-company support
-- allowed_company_ids in context
+- Enhanced multi-company support with `_check_company_auto`
+- `allowed_company_ids` available in context for business logic
 
 ### Odoo 18+
 - _check_company_auto = True

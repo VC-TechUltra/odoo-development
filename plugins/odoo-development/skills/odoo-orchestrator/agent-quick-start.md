@@ -16,7 +16,7 @@
 │   🚨 IDENTIFY ODOO VERSION FIRST - ALWAYS 🚨                                │
 │                                                                             │
 │   Before generating ANY code, you MUST know the target Odoo version.        │
-│   If user doesn't specify → ASK: "What Odoo version? (14-19)"               │
+│   If user doesn't specify → ASK: "What Odoo version? (16-20)"               │
 │   Then load version-specific skill files.                                   │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘

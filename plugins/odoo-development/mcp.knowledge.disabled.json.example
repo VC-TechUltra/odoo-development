@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "odoo-knowledge": {
+      "type": "streamable-http",
+      "url": "${ODOO_MCP_URL}",
+      "alwaysAllow": [
+        "resolve_customization_target",
+        "knowledge_status",
+        "search_odoo_code",
+        "search_odoo_frontend",
+        "find_odoo_symbol",
+        "get_odoo_model",
+        "trace_odoo_method",
+        "resolve_odoo_xml_id",
+        "get_odoo_security",
+        "explain_odoo_dependencies",
+        "plan_odoo_customization",
+        "get_odoo_view_extension_points",
+        "build_odoo_context",
+        "compare_odoo_versions",
+        "mcp_runtime_metrics",
+        "read_odoo_source_range",
+        "report_odoo_feedback",
+        "feedback_summary",
+        "codemode_search",
+        "codemode_execute",
+        "mcp_auth"
+      ]
+    }
+  }
+}

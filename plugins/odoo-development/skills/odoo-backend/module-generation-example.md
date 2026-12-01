@@ -564,7 +564,7 @@ class EquipmentAsset(models.Model):
         <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 
-    <!-- Multi-Company Rule (uses company_ids) -->
+    <!-- Multi-Company Rule (v18: uses company_ids magic variable) -->
     <record id="rule_equipment_asset_company" model="ir.rule">
         <field name="name">Equipment Asset: Multi-Company</field>
         <field name="model_id" ref="model_equipment_asset"/>
@@ -735,7 +735,7 @@ class TestEquipmentAsset(TransactionCase):
       "SQL() builder for raw SQL",
       "Type hints on methods",
       "Direct invisible/readonly in views",
-      "company_ids in record rules",
+      "company_ids magic variable in record rules",
       "OWL 2.x components"
     ]
   },

@@ -578,7 +578,7 @@ class TestEquipmentItem(TestEquipmentCommon):
     "Using @api.model_create_multi for batch record creation (required in v17+)",
     "Using inline visibility expressions in views (attrs removed in v17)",
     "Using check_company=True on relational fields for cross-company validation (v18 pattern)",
-    "Record rules use company_ids in every version",
+    "Using company_ids magic variable in record rules (standard pattern)",
     "Using btree_not_null index type for serial_number (v16+ optimization)"
   ]
 }

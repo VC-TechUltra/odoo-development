@@ -1,42 +1,42 @@
 ---
-description: Odoo backend implementation standards for models, manifests, ORM usage, dependencies, and strict 3-tier retrieval hierarchy. Use for Python and module work across versions 14-19.
+description: Odoo backend standards for models, manifests, ORM, and dependencies across versions 16-20 (14-15 limited). Applies when editing Python and manifests.
 globs: ["**/*.py", "**/__manifest__.py", "**/__init__.py"]
-alwaysApply: true
+alwaysApply: false
 ---
 
-# Odoo Core Rule & Retrieval Hierarchy
+# Odoo Core Rule
 
-## Strict 3-Tier Retrieval Hierarchy
+## Version pin (do this first)
+- Detect: `${ODOO_VERSION}` or nearest `__manifest__.py` (`16.0.x`→16 … `20.0.x`→20).
+- Primary: **16–20**. Offline matrix: `skills/odoo-invariants.md`.
+- Prefer `odoo-codemode` (`codemode_search` → `codemode_execute`, pin `v16`…`v20`) for schema/XML IDs/source.
+- Keep full skills available when mcp-code is down — do not invent fields/deps.
 
-### 1. Tier 1 (Local Skills - Zero Tool Calls Mandatory)
-- All standard model definitions (`account.move`, `sale.order`, `stock.picking`, `res.partner`, `purchase.order`, `product.template`, `hr.employee`, etc.), their inherited mixins, fields, states, and XML IDs in `SKILL.md` and `skills/odoo-functional/*.md` are **FINAL, VERIFIED GROUND-TRUTH**.
-- **PROHIBITION**: DO NOT call MCP tools to "confirm", "double-check", or "verify" models, mixins, or fields that are already in the skill files. Answer IMMEDIATELY with 0 tool calls.
+## Per-version ORM (verified useful on each series)
+| Topic | v16 | v17 | v18 | v19 | v20 |
+|-------|-----|-----|-----|-----|-----|
+| `Command` x2many | prefer | prefer | prefer | prefer | prefer |
+| `@api.model_create_multi` | recommended | **required** | required | required | required |
+| `tracking=True` | yes | yes | yes | yes | yes |
+| `odoo.tools.SQL` | **no** (psycopg2 SQL only) | yes | yes | yes | yes |
+| `_check_company_auto` | rare | emerging | prefer | prefer | prefer |
 
-### 2. Tier 2 (Odoo MCP Knowledge Base - Fallback Only)
-- ONLY invoke MCP tools if:
-  1. The user explicitly requests exact source code lines (use `read_odoo_source_range`).
-  2. The user requests a multi-module method override graph (use `trace_odoo_method`).
-  3. An obscure model or method is COMPLETELY ABSENT from all skill files.
-- **Negative Knowledge Guard**: NEVER guess unlisted fields; escalate cleanly to Tier 2.
-- **Custom / Proprietary Fields**: If a field has a custom prefix (`x_` or `tus_`), search the CURRENT local workspace files using Grep before calling external tools.
+Notes verified via mcp-code Community snapshots:
+- v16 `odoo/tools/sql.py` re-exports **psycopg2** `SQL` — do not write `from odoo.tools import SQL` patterns meant for the v17+ wrapper.
+- v17–v20: `from odoo.tools import SQL` composable wrapper exists (use for raw SQL).
+- Chatter: `tracking=True` (not `track_visibility`).
 
-### 3. Tier 3 (Internet as Last Resort)
-- Only if absent from both Skills and Odoo MCP database. Enforce version constraints ("Odoo 18" OR "Odoo 19").
+## Manifest
+- Version string must match series: `'16.0.*'` … `'20.0.*'`.
+- Declare `depends`, `data`, `assets`, `demo` explicitly; never invent dependency module names.
+- Keep `__init__.py` imports aligned with added Python packages.
 
-## Version Detection & Defaulting Rules (CRITICAL)
-- **Automatic Manifest Detection**: If the user does NOT explicitly state the Odoo version in their prompt, inspect the nearest `__manifest__.py` file in the workspace:
-  - `'14.0.x'` -> Target Odoo 14
-  - `'15.0.x'` -> Target Odoo 15
-  - `'16.0.x'` -> Target Odoo 16
-  - `'17.0.x'` -> Target Odoo 17
-  - `'18.0.x'` -> Target Odoo 18
-  - `'19.0.x'` -> Target Odoo 19
-- **Defaulting Policy**: Only default to Odoo 19 if NO workspace manifest exists.
+## Safe ORM habits (all 16–20)
+- Prefer batch recordsets; avoid per-record `create`/`search` in loops.
+- Avoid unnecessary `sudo()`; if required, narrow domain and document why.
+- Use `@api.depends` for computes; keep stored computes intentional.
+- Multi-company models: `company_id` + `check_company=True` on company-scoped relations (especially v18+).
+- Do not invent comodels, selection keys, or method names — confirm with mcp-code or local skills.
 
-## Version-Specific Standards
-### Odoo 14: @api.multi is deprecated, track_visibility='onchange'
-### Odoo 15: @api.multi removed, use tracking=True
-### Odoo 16: Use Command class (Command.create, Command.update, Command.delete, Command.clear)
-### Odoo 17+: @api.model_create_multi mandatory; no attrs in XML views (use inline invisible/readonly/required)
-### Odoo 18+: _check_company_auto = True; Type hints recommended
-### Odoo 19: Type hints mandatory; use SQL() builder for raw SQL
+## Offline fallback
+Read `skills/odoo-invariants.md` then at most one `skills/odoo-backend/odoo-model-patterns-{N}.md` / `odoo-module-generator-{N}.md`.

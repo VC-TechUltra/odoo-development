@@ -1,50 +1,33 @@
 ---
-description: Odoo migration and upgrade guardrails with index-verified breaking changes for all versions (14-19). Use for upgrade tasks and deprecated-pattern cleanup.
-globs: ["**/*.py", "**/*.xml", "**/*.js"]
+description: Odoo upgrade/migration guardrails for versions 16-20 (and limited 14-15). Applies under migrations/upgrades paths and when cleaning deprecated patterns.
+globs: ["**/migrations/**", "**/upgrades/**", "**/migration_scripts/**"]
 alwaysApply: false
 ---
 
 # Odoo Upgrade Rule
 
-## Migration Paths
-- 14 → 15: @api.multi removed, track_visibility → tracking
-- 15 → 16: Command class introduced, @api.model_create_multi
-- 16 → 17: attrs/states removed from views
-- 17 → 18: _check_company_auto, type hints recommended
-- 18 → 19: type hints adopted in v19 (partial); SQL() builder exists since v17
+## Pin source and target
+- State **from → to** explicitly. Pin mcp-code to the **target** (`v16`…`v20`).
+- Preserve external IDs and business semantics; prefer incremental scripts over rewrite-from-scratch.
 
-## Version-Specific Breaking Changes
+## Hop checklist (each hop is useful / distinct)
+| Hop | Must handle |
+|-----|-------------|
+| 16 → 17 | Remove `attrs`/`states`; prefer `<list>` / `list,form`; `@api.model_create_multi`; `odoo.tools.SQL` becomes available |
+| 17 → 18 | Prefer `_check_company_auto` / `check_company=True`; tighten multi-company relations |
+| 18 → 19 | OWL 3.x-era frontend checks; keep `SQL()` / type hints recommended |
+| 19 → 20 | Re-verify APIs/assets with mcp-code (`compare_versions` v19→v20); keep `company_ids` in `ir.rule` domains |
+| Any 16–20 | Never “migrate” `ir.rule` domains to `allowed_company_ids` |
 
-### v14 → v15
-- REMOVE @api.multi decorators
-- Replace track_visibility with tracking=True
+Limited 14–15: `@api.multi` / `track_visibility` cleanup when crossing into 16+.
 
-### v15 → v16
-- Adopt Command class for x2many
-- Add @api.model_create_multi
+## Script hygiene
+- Use versioned migration folders expected by the target series (`migrations/<version>/` patterns in the project).
+- Make scripts idempotent where possible; avoid destructive data loss without backups.
+- End-migrate / post hooks should be explicit and logged.
 
-### v16 → v17
-- Replace ALL attrs with inline expressions
-- Remove ALL states attributes
-- Add @api.model_create_multi
-
-### v17 → v18
-- Add _check_company_auto = True
-- Add check_company=True on fields
-- Type hints recommended
-
-### v18 → v19
-- Type hints MANDATORY
-- SQL() builder available from v17; prefer it for new raw SQL
-
-## Upgrade Workflow
-1. State source version and target version
-2. Identify impacted modules
-3. Preserve external IDs and business semantics
-4. Apply incremental patches
-5. Confirm each breaking change against MCP before applying it
-
-## Best Practices
-- Prefer incremental patches over broad rewrites
-- Test each migration step
-- Preserve XML IDs
+## Workflow
+1. Diff modules impacted (models, views, security, assets).
+2. Apply hop checklist items for each crossed boundary.
+3. Verify with `odoo-codemode` → `odoo.compact.compare_versions` when unsure.
+4. Offline: `skills/odoo-invariants.md` + `skills/odoo-migration/odoo-version-knowledge-{N}.md` / hop files.

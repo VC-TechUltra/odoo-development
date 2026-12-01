@@ -7,10 +7,10 @@
 
 ## New in v17+
 ```python
-# Rule domains use company_ids (all versions)
+# Use allowed_company_ids in v17+
 domain = [('company_id', 'in', company_ids)]
 ```
 
 ## Checklist
-- [ ] Confirm multi-company rules use company_ids
+- [ ] Update multi-company rules to use allowed_company_ids
 - [ ] Test ACL permissions

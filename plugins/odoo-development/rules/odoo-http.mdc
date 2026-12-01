@@ -1,0 +1,28 @@
+---
+description: Odoo HTTP controllers and website route standards for versions 16-20 — auth, csrf, type=json/http, and public exposure.
+globs: ["**/controllers/**/*.py", "**/controllers.py"]
+alwaysApply: false
+---
+
+# Odoo HTTP / Controllers Rule
+
+## Version pin
+- Detect `${ODOO_VERSION}` / `__manifest__.py`. Primary: **16–20**.
+- Prefer existing controller patterns in the same series; confirm route decorators via mcp-code when unsure.
+
+## Stable practices (all 16–20)
+- Use `odoo.http.Controller` and `@http.route`.
+- Set `auth` explicitly (`user`, `public`, `none`) — never leave public routes accidental.
+- Prefer `type='json'` / `type='http'` intentionally; keep CSRF considerations in mind for HTTP POST forms.
+- Validate input; raise `UserError` / return proper status — do not trust client payloads.
+- Avoid broad `sudo()` in controllers; elevate only for clearly scoped public flows.
+- Keep website routes consistent with website multilang / sitemap expectations when `website=True`.
+
+## Security
+- Do not expose private fields or ACLs via public JSON.
+- Portal/public endpoints need record rules + explicit access checks.
+- Never leak secrets in responses or client-side data.
+
+## Verify / offline
+- mcp-code: `implementation_brief` / call-site search for similar routes.
+- Offline: `skills/odoo-backend/controller-api-patterns.md` and security skills for portal exposure.

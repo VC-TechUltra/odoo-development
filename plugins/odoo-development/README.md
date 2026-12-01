@@ -1,11 +1,11 @@
-# Odoo Development Cursor Plugin
+﻿# Odoo Development Cursor Plugin
 
-Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, hooks, and a skill-first workflow.
+Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, hooks, and MCP-code-first workflows.
 
 ## How to use
 
 **Commands** (run in Agent Chat / Cmd+K):
-- Type `/odoo-plan`, `/odoo-review`, `/odoo-module`, `/odoo-migrate`, `/odoo-fix-traceback`, `/odoo-owl`, `/odoo-security`, or `/odoo-test` in chat
+- Type `/odoo-brief` (token-saving), `/odoo-version`, `/odoo-plan`, `/odoo-review`, `/odoo-module`, `/odoo-migrate`, `/odoo-fix-traceback`, `/odoo-owl`, `/odoo-security`, or `/odoo-test`
 - Or press `Ctrl+Shift+P` (Cmd+Shift+P on Mac) and type `odoo` to see commands
 
 **Skills** (apply automatically or invoke manually):
@@ -13,7 +13,8 @@ Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, ho
 - Or mention Odoo in your request—the agent will use relevant skills
 
 **Rules** (apply when editing matching files):
-- Edit `.py`, `.xml`, `.js` files—rules apply automatically
+- `odoo-token-budget` always applies (selective Reads / compact mcp-code)
+- Edit `.py`, `.xml`, `.js`, tests, controllers, migrations — globbed rules apply (`odoo-core`, `odoo-views-security`, `odoo-owl`, `odoo-http`, `odoo-tests`, `odoo-upgrade`)
 
 ## Included capabilities
 - Skills for backend, security, migration, OWL, testing, troubleshooting, functional flows, and orchestration
@@ -33,34 +34,23 @@ Validate that `Read:` references used in command docs resolve to real files:
 
 ## MCP configuration
 
-The plugin connects to the `odoo-knowledge` MCP server for codebase search and schema inspection. It ships pointing at `http://127.0.0.1:8099/mcp/`, which assumes the server runs on your own machine.
+**Active (default):** `odoo-codemode` at `${ODOO_MCP_CODE_URL}` → `http://127.0.0.1:8090/mcp-code`
 
-**To change the URL:** Edit `mcp.json` in the plugin directory and update the `url` field under `mcpServers.odoo-knowledge`. For a shared server on your network:
+Use `codemode_search` then 1–2× `codemode_execute` with `odoo.compact.*` for compact research (schema, XML IDs, source, overrides). Prefer slim local rules + `skills/odoo-invariants.md` so common edits skip an MCP roundtrip. Hard budget: `skills/odoo-token-budget.md`.
 
-```json
-"url": "http://your-server:8099/mcp/"
-```
+**Disabled by default:** full `odoo-knowledge` at `${ODOO_MCP_URL}` → `http://127.0.0.1:8090/mcp`
 
-Keep the trailing slash — requests to `/mcp` are answered with a 307 redirect to `/mcp/`.
+To re-enable the full Knowledge tool catalog, copy entries from `mcp.knowledge.disabled.json.example` into `mcp.json` (or merge both servers). Prefer keeping only codemode active to reduce tool-schema token tax.
 
-If the server was started with `GREEN_MCP_API_KEY` set, it requires a bearer token; add one alongside the URL:
+**Plugin variables** (in `.cursor-plugin/plugin.json`):
+- `ODOO_VERSION` — target series **16–20** primary (default `18`)
+- `ODOO_MCP_CODE_URL` — primary codemode endpoint
+- `ODOO_MCP_URL` — optional full Knowledge endpoint
 
-```json
-"headers": { "Authorization": "Bearer your-key" }
-```
-
-**With MCP:** Commands and skills use odoo-knowledge MCP for best results. Run `knowledge_status` via MCP when connectivity is uncertain.
-
-**Without MCP:** The plugin works without the MCP server. Commands and skills fall back to built-in SemanticSearch, Grep, and Read tools. You can use all functionality immediately.
+**Without MCP:** The plugin works offline. Keep full `skills/` and `rules/` — agents must use versioned skill files and domain pattern libraries to generate correct code. Prefer one pinned version file; use `*-all.md` only as a last-resort cross-version survey. Do not delete or empty skills/rules to save tokens.
 
 ## MCP policy
-The skills answer syntax, patterns, conventions and version differences.
-MCP is called only to confirm what actually exists in a version - a field,
-method, XML ID, inheritance chain or access rule. Supported targets:
-- Odoo 18 Community
-- Odoo 18 Enterprise
-- Odoo 19 Community
-- Odoo 19 Enterprise
+Prefer `odoo-codemode` for Odoo 18/19 Community and Enterprise research. Use slim rules for edit-time invariants (`attrs` removal, `company_ids` in `ir.rule`, `useService` import path, etc.).
 
 ## Hooks
 
@@ -68,8 +58,8 @@ The plugin registers two hooks via `hooks/hooks.json`:
 
 | Hook | Script | Purpose |
 |------|--------|---------|
-| `sessionStart` | `mcp-health-check.sh` | Injects skill-first workflow context at session start: answer from the skills, and call odoo-knowledge MCP only to confirm version-specific existence. |
-| `beforeShellExecution` | `validate-odoo-paths.sh` | Runs before shell commands; adds a note to prefer repository-local paths and to confirm Odoo facts before destructive commands. Returns `permission: allow` so execution proceeds. |
+| `sessionStart` | `mcp-health-check.sh` | Injects MCP-code-first session context (codemode_search → codemode_execute; slim local rules for stable syntax). |
+| `beforeShellExecution` | `validate-odoo-paths.sh` | Prefers repository-local paths and MCP verification before destructive commands. Returns `permission: allow`. |
 
 **Windows:** The hook scripts use `sh` (POSIX shell). On Windows, ensure Git Bash or WSL is available in your PATH so the `sh` command resolves. Otherwise hooks may fail to run.
 
@@ -84,7 +74,8 @@ The plugin's agents (odoo-code-reviewer, odoo-upgrade-analyzer) use `Read`, `Glo
 - `rules/`
 - `agents/`
 - `hooks/hooks.json`
-- `mcp.json`
+- `mcp.json` (active codemode)
+- `mcp.knowledge.disabled.json.example` (optional full Knowledge)
 - `assets/logo.svg`
 
 ## Marketplace repo layout
@@ -108,3 +99,9 @@ This repo is structured as a Cursor marketplace source. The marketplace manifest
 ```
 
 With `pluginRoot: "plugins"` and `source: "odoo-development"`, Cursor discovers the plugin at `plugins/odoo-development/`.
+
+## Maintainer-only
+
+Benchmark/evaluation assets live under evaluation/ and scripts/knowledge_gap_analyzer.py. See MAINTAINER.md. Agents should ignore them during normal Odoo work.
+
+

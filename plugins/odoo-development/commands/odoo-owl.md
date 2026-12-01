@@ -26,15 +26,17 @@ Generate OWL components for Odoo frontend development.
 
 ### Step 1: Determine Version
 
-Ask user or detect from project:
-- 14.0 (Legacy JS, no OWL)
-- 15.0 (OWL 1.x)
+Detect from project (check __manifest__.py) or use ${ODOO_VERSION}:
+- 14.0 (Legacy JS, no OWL) — limited
+- 15.0 (OWL 1.x) — limited
 - 16.0-18.0 (OWL 2.x)
-- 19.0 (OWL 3.x)
+- 19.0-20.0 (OWL 3.x-era; confirm with mcp-code)
 
-### Step 2: Load Version-Specific Skill
+### Step 2: Prefer local rules, then skill or codemode
 
-Read: skills/odoo-owl/odoo-owl-components-{version}.md
+- Slim rule: `rules/odoo-owl.mdc` (`useService` from `@web/core/utils/hooks`)
+- Offline: Read: skills/odoo-owl/odoo-owl-components-{version}.md
+- Research: `codemode_search` → `codemode_execute` when registries/services are unclear
 
 ### Step 3: Gather Component Information
 
@@ -51,103 +53,9 @@ Read: skills/odoo-owl/odoo-owl-components-{version}.md
 - Dialog: Modal dialog components
 - Field Widget: Custom field rendering in forms/lists
 
-## Version-Specific Templates
-
-### OWL 1.x (Odoo 15)
-```javascript
-odoo.define('{module_name}.{ComponentName}', function (require) {
-    const { Component } = owl;
-    const { useState } = owl.hooks;
-    const { registry } = require("@web/core/registry");
-
-    class {ComponentName} extends Component {
-        setup() {
-            this.state = useState({ value: 0 });
-        }
-    }
-    {ComponentName}.template = "{module_name}.{ComponentName}";
-    registry.category("actions").add("{action_name}", {ComponentName});
-    return {ComponentName};
-});
-```
-
-### OWL 2.x (Odoo 16-18)
-```javascript
-/** @odoo-module **/
-import { Component, useState, onWillStart } from "@odoo/owl";
-import { useService } from "@web/core/utils/hooks";
-import { registry } from "@web/core/registry";
-
-export class {ComponentName} extends Component {
-    static template = "{module_name}.{ComponentName}";
-    static props = { // Optional in OWL 2.x };
-
-    setup() {
-        this.orm = useService("orm");
-        this.state = useState({ loading: true, data: [] });
-        onWillStart(async () => { await this.loadData(); });
-    }
-}
-registry.category("actions").add("{action_name}", {ComponentName});
-```
-
-### OWL 3.x (Odoo 19)
-```javascript
-/** @odoo-module **/
-import { Component, useState, onWillStart } from "@odoo/owl";
-import { useService } from "@web/core/utils/hooks";
-import { registry } from "@web/core/registry";
-
-export class {ComponentName} extends Component {
-    static template = "{module_name}.{ComponentName}";
-    static props = { // REQUIRED in OWL 3.x
-        recordId: { type: Number, optional: true },
-    };
-    setup() {
-        this.orm = useService("orm");
-        this.state = useState({ loading: true, data: [] });
-    }
-}
-registry.category("actions").add("{action_name}", {ComponentName});
-```
-
-## Legacy JavaScript (Odoo 14)
-
-```javascript
-odoo.define('my_module.my_widget', function (require) {
-    var Widget = require('web.Widget');
-    var MyWidget = Widget.extend({
-        template: 'MyModule.MyWidget',
-        events: { 'click .my-button': '_onClick' },
-        start: function () { this.$el.text('Hello'); },
-        _onClick: function (ev) { this.do_notify('Clicked', 'Button was clicked!'); },
-    });
-    return MyWidget;
-});
-```
-
-## Manifest Assets
-
-### Odoo 15+
-'assets': {
-    'web.assets_backend': [
-        '{module_name}/static/src/**/*.js',
-    ],
-},
-
-### Odoo 14
-'js': ['static/src/js/my_widget.js'],
-
-## Common Services
-- orm: Database operations
-- action: Navigation
-- notification: User notifications
-- dialog: Modal dialogs
-- user: Current user info
-
 ## Instructions
 1. Determine Odoo version first
-2. Load version-specific OWL skill
+2. Load version-specific OWL skill using the path template above
 3. Verify OWL version matches Odoo version
 4. Generate version-appropriate component code
 5. Include template XML and SCSS

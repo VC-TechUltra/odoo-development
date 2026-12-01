@@ -1,21 +1,17 @@
 ---
 name: odoo-module
-description: create or extend an odoo module using repository patterns, with existence confirmed against the odoo index.
+description: create or extend an odoo module using repository patterns and mcp-code verification.
 ---
 
-Create or extend an Odoo module using repository patterns, confirming against the index that anything you depend on exists.
+Create or extend an Odoo module using repository patterns and MCP-code verification.
 
-**If odoo-knowledge MCP is unavailable:** Use built-in SemanticSearch, Grep, and Read tools to find patterns. Proceed with implementation—do not block.
+**If odoo-codemode is unavailable:** Use Grep/Read and at most one versioned skill file. Proceed—do not block.
 
 Workflow:
-1. Detect Odoo version.
-2. Take module structure, field and view patterns from the odoo-development skills.
-3. Escalate to MCP only to confirm existence before depending on it:
-   - a model's fields or methods -> `get_odoo_model`
-   - an XML ID you inherit -> `resolve_odoo_xml_id`
-   - a module dependency -> `explain_odoo_dependencies`
-4. Do not assert that a field, XML ID or dependency exists without that confirmation.
-5. Produce the smallest complete patch set.
+1. Detect Odoo version (`${ODOO_VERSION}` or nearest `__manifest__.py`).
+2. Prefer slim local rules for stable syntax.
+3. For schema/XML IDs/dependencies: `codemode_search` → `codemode_execute`.
+4. Produce the smallest complete patch set.
 
 Output:
 - Goal

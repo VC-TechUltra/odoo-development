@@ -138,7 +138,6 @@ def calculate_total(
 - [ ] Add `_check_company_auto = True` to model definition
 - [ ] Add `check_company=True` to relevant Many2one fields
 - [ ] Remove manual company validation constraints
-- [ ] Confirm record rules use `company_ids`
 
 ### For SQL Queries
 - [ ] Import `from odoo.tools import SQL`

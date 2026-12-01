@@ -191,7 +191,7 @@ class MyModel(models.Model):
 ### Security Rule Update
 
 ```xml
-<!-- v18: rule domains use company_ids -->
+<!-- v18: Multi-company record rule -->
 <record id="rule_my_model_company" model="ir.rule">
     <field name="name">My Model: Multi-Company</field>
     <field name="model_id" ref="model_my_model"/>
@@ -256,7 +256,6 @@ const records = await this.orm.searchRead(
 - [ ] Verify field visibility with company rules
 
 ### Security (XML)
-- [ ] Confirm record rules use `company_ids`
 - [ ] Test multi-company access scenarios
 - [ ] Verify cross-company data isolation
 
