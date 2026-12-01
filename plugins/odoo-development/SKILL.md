@@ -6,10 +6,10 @@ description: Odoo development plugin for backend, frontend, migration, security,
 # Odoo Development
 
 ## Router (token-first)
-1. Pin version **16–20**: `${ODOO_VERSION}` or nearest `__manifest__.py` (pass `version: v16|v17|v18|v19|v20` to codemode).
-2. Prefer slim rules + `skills/odoo-invariants.md` (mcp-code verified on v16–v20) for stable syntax.
-3. For schema / XML IDs / source / multi-fact research: `odoo-codemode` → `codemode_search` → `codemode_execute` (compact helpers).
-4. If MCP unavailable: Read `skills/odoo-invariants.md`, then at most **one** versioned skill file; never `-all`.
+1. Follow `skills/odoo-version-router.md` (pin **16–20**, one file max).
+2. Prefer slim rules + `skills/odoo-invariants.md` for stable syntax.
+3. Research: `odoo-codemode` → `codemode_search` → `codemode_execute` (compact helpers, pinned `version`).
+4. Offline: invariants, then at most **one** `*-{version}.md`; never `*-all.md`.
 5. Never invent fields, XML IDs, groups, or dependencies when MCP can confirm them.
 
 ## Skills

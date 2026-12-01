@@ -6,7 +6,7 @@ description: odoo frontend and owl patterns for components, assets, qweb, widget
 # Odoo Owl
 
 ## Router (token-first)
-1. Pin version **16–20**: `${ODOO_VERSION}` or nearest `__manifest__.py` (OWL 2.x on 16–18, OWL 3.x-era on 19–20).
+1. Follow `skills/odoo-version-router.md` (pin **16–20**; OWL 2.x on 16–18, 3.x-era on 19–20).
 2. Prefer slim rules + `skills/odoo-invariants.md` (`useService` / `registry` imports verified on v16–v20).
 3. If need registries/services/templates: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.frontend_brief` / `owl_components`).
 4. If MCP unavailable: Read `skills/odoo-invariants.md`, then at most **one** `skills/odoo-owl/odoo-owl-components-{version}.md` (never `-all`).

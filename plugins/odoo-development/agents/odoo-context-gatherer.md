@@ -170,46 +170,10 @@ Return a structured context document in this EXACT format:
 6. **LIMIT** output to directly relevant patterns (avoid context bloat)
 7. **PRIORITIZE** code examples over text explanations
 
-## VERSION-SPECIFIC CRITICAL DIFFERENCES
+## VERSION DIFFERENCES (do not expand here)
 
-### Odoo 14
-- Uses `@api.multi` (deprecated)
-- Uses `track_visibility='onchange'`
-- Uses `attrs={'invisible': [(...)]}`
-
-### Odoo 15
-- `@api.multi` REMOVED
-- Uses `tracking=True` instead of `track_visibility`
-- OWL 1.x syntax
-
-### Odoo 16
-- `Command` class for x2many operations
-- `attrs` deprecated (still works)
-- OWL 2.x migration
-
-### Odoo 17
-- `attrs` REMOVED - use direct attributes
-- `@api.model_create_multi` mandatory
-- Direct `invisible="expr"` syntax
-
-### Odoo 18
-- `_check_company_auto = True`
-- `check_company=True` on fields
-- Type hints recommended
-- `SQL()` builder recommended
-- Context key `allowed_company_ids` available for business logic
-
-### Odoo 19
-- Type hints strongly recommended (required for core/contrib modules)
-- `SQL()` builder recommended for security (raw SQL still works but discouraged)
-- SQL constraints use `models.Constraint()` class
-- `groups_id` cannot be set in `res.users.create()`
-- OWL 3.x patterns
-
-### Odoo 20
-- Carry forward v19 stable syntax (`Command`, create-multi, no `attrs`, `company_ids` in rules, `useService` from `@web/core/utils/hooks`)
-- Prefer mcp-code pinned to `v20` for schema/XML IDs and 19→20 diffs (`compare_versions`)
-- See thin files `*-20.md` / `skills/odoo-invariants.md`
+Read `skills/odoo-invariants.md` and `skills/odoo-version-router.md` for the 16–20 matrix.  
+Do **not** paste multi-version encyclopedias into the gathered context — only the pinned version’s deltas that affect this task. Prefer `odoo-codemode` with pinned `version` for proof.
 
 ## EXAMPLE EXECUTION
 

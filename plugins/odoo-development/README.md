@@ -5,7 +5,7 @@ Cursor marketplace-oriented Odoo plugin with focused skills, commands, rules, ho
 ## How to use
 
 **Commands** (run in Agent Chat / Cmd+K):
-- Type `/odoo-plan`, `/odoo-review`, `/odoo-module`, `/odoo-migrate`, `/odoo-fix-traceback`, `/odoo-owl`, `/odoo-security`, or `/odoo-test` in chat
+- Type `/odoo-version`, `/odoo-plan`, `/odoo-review`, `/odoo-module`, `/odoo-migrate`, `/odoo-fix-traceback`, `/odoo-owl`, `/odoo-security`, or `/odoo-test` in chat
 - Or press `Ctrl+Shift+P` (Cmd+Shift+P on Mac) and type `odoo` to see commands
 
 **Skills** (apply automatically or invoke manually):

@@ -6,7 +6,7 @@ description: odoo security patterns for acl, record rules, groups, portal access
 # Odoo Security
 
 ## Router (token-first)
-1. Pin version **16–20**: `${ODOO_VERSION}` or nearest `__manifest__.py` (codemode `version`: `v16`|`v17`|`v18`|`v19`|`v20`).
+1. Follow `skills/odoo-version-router.md` (pin **16–20**).
 2. Prefer slim rules + `skills/odoo-invariants.md` — `ir.rule` uses `company_ids` on **16–20** (not `allowed_company_ids`).
 3. If need groups/XML IDs/schema: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.security`).
 4. If MCP unavailable: Read `skills/odoo-invariants.md`, then at most **one** `skills/odoo-security/odoo-security-guide-{version}.md` (never `-all`).
