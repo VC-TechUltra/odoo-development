@@ -1,5 +1,6 @@
-# Odoo 19 → 20 Security (thin)
+# Odoo 19 → 20 upgrade delta (thin)
 
-- Keep `company_ids` in `ir.rule` domains (no rename to `allowed_company_ids`)
-- Re-check groups/XML IDs with mcp-code pinned to `v20`
-- See `odoo-security-guide-20.md`
+confirm APIs with mcp-code (v20); keep v19 ORM/view/security invariants
+
+Prefer `odoo.compact.compare_versions` with `from_version: v19`, `to_version: v20`.
+Offline: `skills/odoo-invariants.md` columns 19 and 20 only.

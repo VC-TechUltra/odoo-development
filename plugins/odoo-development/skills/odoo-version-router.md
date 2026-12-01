@@ -30,6 +30,6 @@ Read **only** `skills/odoo-invariants.md` for stable syntax (attrs, `company_ids
 Helpers: `odoo.compact.implementation_brief` / `security` / `frontend_brief` / `compare_versions`
 
 ## 5) Hard stops
-- Do not Read `*-all.md`
+- Do not recreate or Read `*-all.md` (removed)
 - Do not paste multi-version matrices into answers when one version is pinned
 - Do not invent fields / XML IDs / groups

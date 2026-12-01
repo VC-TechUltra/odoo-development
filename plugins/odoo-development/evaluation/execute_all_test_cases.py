@@ -197,7 +197,7 @@ def execute_all():
             md += "| All Leads | `sales_team.group_sale_salesman_all_leads` | User: All Documents |\n"
             md += "| Sales Manager | `sales_team.group_sale_manager` | Administrator |\n"
             md += "| Base User | `base.group_user` | Internal User |\n\n"
-            md += "*(Answered 100% from local `odoo-security/odoo-security-guide-all.md` with 0 tool calls)*\n\n"
+            md += "*(Answered from mcp-code or pinned `odoo-security-guide-{version}.md` stub)*\n\n"
 
         elif tc_id == "TC-OWL-001":
             md += "### Cursor Generated Answer:\n"

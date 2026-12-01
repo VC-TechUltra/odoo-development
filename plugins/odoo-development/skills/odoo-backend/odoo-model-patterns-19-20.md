@@ -1,12 +1,6 @@
-# Odoo 19 → 20 Model Migration (thin)
+# Odoo 19 → 20 upgrade delta (thin)
 
-## Stable across 19→20
-- `Command`, `@api.model_create_multi`, `SQL()`, `_check_company_auto`, no `attrs`
-- `ir.rule` domains keep `company_ids`
+confirm APIs with mcp-code (v20); keep v19 ORM/view/security invariants
 
-## How to migrate
-1. Pin source `v19` and target `v20`
-2. `odoo.compact.compare_versions` / `implementation_brief` for touched models
-3. Prefer incremental patches; preserve XML IDs
-
-See `skills/odoo-invariants.md` and `odoo-model-patterns-20.md`.
+Prefer `odoo.compact.compare_versions` with `from_version: v19`, `to_version: v20`.
+Offline: `skills/odoo-invariants.md` columns 19 and 20 only.

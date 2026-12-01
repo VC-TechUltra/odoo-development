@@ -1,24 +1,12 @@
-# Odoo 16 Security Guide
+# Odoo 16.0 Security Guide (thin)
 
-## Access Control List (ACL)
-Same pattern as v14/v15:
-```
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-```
+Prefer `skills/odoo-invariants.md` + `odoo-codemode` (`version: v16`, `odoo.compact.security`).
 
-## Record Rules
-```xml
-<record id="my_model_rule" model="ir.rule">
-    <field name="name">my.model: multi-company</field>
-    <field name="model_id" ref="model_my_model"/>
-    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-</record>
-```
+## Hard rules
+- `ir.rule` domain: `[('company_id', 'in', company_ids)]` (shareable: `'|', ('company_id', '=', False), ...`)
+- Never put `allowed_company_ids` in `domain_force` (context key only)
+- ACL CSV: `id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink`
+- Do not grant write/create/unlink to `base.group_user` by default
 
-## Multi-Company
-- company_ids still used
-- Enhanced support in v17+
-
-## New in v16
-- Better input validation
-- Enhanced XSS protection
+## Verify
+Confirm groups/XML IDs/record rules via mcp-code; do not invent them.

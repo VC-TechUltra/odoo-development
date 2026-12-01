@@ -98,3 +98,8 @@ This repo is structured as a Cursor marketplace source. The marketplace manifest
 ```
 
 With `pluginRoot: "plugins"` and `source: "odoo-development"`, Cursor discovers the plugin at `plugins/odoo-development/`.
+
+## Maintainer-only
+
+Benchmark/evaluation assets live under evaluation/ and scripts/knowledge_gap_analyzer.py. See MAINTAINER.md. Agents should ignore them during normal Odoo work.
+

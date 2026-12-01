@@ -1,28 +1,18 @@
-# Wizard and Transient Model Patterns
+# Wizards Patterns (thin)
 
-```
-╔══════════════════════════════════════════════════════════════════════════════╗
-║  WIZARD PATTERNS                                                             ║
-║  Complete reference for transient models and wizard implementation           ║
-║  Use for user interactions, batch operations, and confirmation dialogs       ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-```
+Token-first stub. Prefer repository code + `odoo-codemode` over encyclopedias.
 
-## Overview
+## When to use
+TransientModel + act_window targets
 
-Wizards (TransientModel) are temporary records that:
-- Auto-delete after a period (vacuum)
-- Don't persist permanently in database
-- Perfect for user dialogs and batch operations
-- Support multi-record operations
----
+## Typical depends / models (confirm via mcp-code)
+- depends: `(app module)`
+- models: `TransientModel wizards`
 
-## Core Standard TransientModel Wizards Catalog
+## Research
+1. Pin version (16-20)
+2. `codemode_search` then `codemode_execute` (`odoo.compact.implementation_brief` / `security`)
+3. Never invent fields, XML IDs, or groups
 
-| Wizard Model | Table Name | Purpose / Trigger Point |
-|---|---|---|
-| `account.payment.register` | `account_payment_register` | Triggered by `account.move.action_register_payment()` to record payment |
-| `sale.advance.payment.inv` | `sale_advance_payment_inv` | Triggered from sale order to create regular/down-payment invoice |
-| `stock.immediate.transfer` | `stock_immediate_transfer` | Validates picking when quantities are processed without reservations |
-| `stock.backorder.confirmation`| `stock_backorder_confirmation`| Prompted when partial picking quantity is processed |
-| `stock.return.picking` | `stock_return_picking` | Generates reverse picking / returns for stock transfers |
+## Offline
+`skills/odoo-invariants.md` only for stable syntax; then Grep the target repo.

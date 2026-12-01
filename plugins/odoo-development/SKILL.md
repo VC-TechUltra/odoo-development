@@ -9,7 +9,7 @@ description: Odoo development plugin for backend, frontend, migration, security,
 1. Follow `skills/odoo-version-router.md` (pin **16–20**, one file max).
 2. Prefer slim rules + `skills/odoo-invariants.md` for stable syntax.
 3. Research: `odoo-codemode` → `codemode_search` → `codemode_execute` (compact helpers, pinned `version`).
-4. Offline: invariants, then at most **one** `*-{version}.md`; never `*-all.md`.
+4. Offline: invariants, then at most **one** `*-{version}.md` (`*-all.md` removed).
 5. Never invent fields, XML IDs, groups, or dependencies when MCP can confirm them.
 
 ## Skills

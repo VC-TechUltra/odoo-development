@@ -1,30 +1,18 @@
-# Action Patterns
+# Actions Patterns (thin)
 
-```
-╔══════════════════════════════════════════════════════════════════════════════╗
-║  ACTION PATTERNS                                                             ║
-║  Window actions, server actions, client actions, and URL actions             ║
-║  Use for navigation, automation, and user interface interactions             ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-```
+Token-first stub. Prefer repository code + `odoo-codemode` over encyclopedias.
 
-## Action Types Overview
+## When to use
+window/server/URL actions + bindings
 
-| Type | Model | Use Case |
-|
----
+## Typical depends / models (confirm via mcp-code)
+- depends: `base`
+- models: `ir.actions.act_window, ir.actions.server`
 
-## Standard Window Actions & XML IDs Catalog (Index Ground-Truth)
+## Research
+1. Pin version (16-20)
+2. `codemode_search` then `codemode_execute` (`odoo.compact.implementation_brief` / `security`)
+3. Never invent fields, XML IDs, or groups
 
-| Business Domain | Action XML ID | Target Model | Default View Mode |
-|---|---|---|---|
-| **Sales Orders** | `sale.action_orders` | `sale.order` | `list,kanban,form,calendar,pivot,graph` |
-| **Quotations** | `sale.action_quotations_with_onboarding` | `sale.order` | `list,kanban,form,calendar,pivot,graph` |
-| **Customer Invoices** | `account.action_move_out_invoice_type` | `account.move` | `list,kanban,form` |
-| **Vendor Bills** | `account.action_move_in_invoice_type` | `account.move` | `list,kanban,form` |
-| **Transfers / Pickings** | `stock.action_picking_tree_all` | `stock.picking` | `list,kanban,form,calendar` |
-| **Purchase Orders** | `purchase.purchase_form_action` | `purchase.order` | `list,kanban,form,pivot,graph` |
-| **Contacts / Partners** | `base.action_partner_form` | `res.partner` | `kanban,list,form` |
-| **CRM Leads / Pipeline**| `crm.crm_lead_action_pipeline` | `crm.lead` | `kanban,list,form,calendar,pivot,graph` |
-| **Products** | `product.product_template_action` | `product.template` | `kanban,list,form` |
-| **Employees** | `hr.open_view_employee_list_my` | `hr.employee` | `kanban,list,form,activity` |
+## Offline
+`skills/odoo-invariants.md` only for stable syntax; then Grep the target repo.

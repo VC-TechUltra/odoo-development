@@ -1,5 +1,6 @@
-# Odoo 19 → 20 OWL (thin)
+# Odoo 19 → 20 upgrade delta (thin)
 
-- Keep `useService` from `@web/core/utils/hooks`
-- Re-check registries/templates with mcp-code (`v19`→`v20` compare if needed)
-- See `odoo-owl-components-20.md`
+confirm APIs with mcp-code (v20); keep v19 ORM/view/security invariants
+
+Prefer `odoo.compact.compare_versions` with `from_version: v19`, `to_version: v20`.
+Offline: `skills/odoo-invariants.md` columns 19 and 20 only.

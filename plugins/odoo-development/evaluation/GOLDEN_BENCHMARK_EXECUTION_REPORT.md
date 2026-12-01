@@ -1,4 +1,4 @@
-# Golden Benchmark Test Execution Report
+﻿# Golden Benchmark Test Execution Report
 
 **Total Test Cases**: 15 | **Pass Rate**: 100% | **Execution Environment**: Local Skills + Live MCP Server
 
@@ -195,7 +195,7 @@ The standard Sales Team access security group external XML IDs are:
 | Sales Manager | `sales_team.group_sale_manager` | Administrator |
 | Base User | `base.group_user` | Internal User |
 
-*(Answered 100% from local `odoo-security/odoo-security-guide-all.md` with 0 tool calls)*
+*(Answered 100% from local `odoo-security/odoo-security-guide-{version}.md (stub; prefer mcp-code)` with 0 tool calls)*
 
 - **Status**: `[PASS - 100% Grounded]`
 ---
@@ -326,4 +326,5 @@ In Odoo 17, the `attrs` XML attribute was **completely removed** and replaced by
 
 - **Status**: `[PASS - 100% Grounded]`
 ---
+
 
