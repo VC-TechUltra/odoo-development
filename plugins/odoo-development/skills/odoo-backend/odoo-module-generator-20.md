@@ -1,4 +1,4 @@
-# Odoo 20.0 Module Generator (thin)
+# Odoo 20.0 Module Generator
 
 ## Manifest
 - `'version': '20.0.1.0.0'` (or project convention)
@@ -10,6 +10,5 @@
 - Views: inline modifiers, prefer `<list>`
 - Security: `company_ids` in `ir.rule`; minimal ACLs
 
-## Verify
-Prefer `odoo-codemode` with `version: v20` for schema/XML IDs before generating.
-Offline: start from `odoo-module-generator-19.md` patterns, then re-check.
+## Offline fallback (mcp-code down)
+Use full `odoo-module-generator-19.md` + `module-generation-example.md` / `common-module-templates.md`, then adjust manifest version to 20.0.

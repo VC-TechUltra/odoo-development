@@ -5,8 +5,8 @@ description: odoo functional domain patterns covering accounting, sales, crm, hr
 
 # Odoo Functional
 
-## Router (token-first)
+## Router (token-first, offline-safe)
 1. Pin version **16–20**: `${ODOO_VERSION}` or nearest `__manifest__.py` (codemode `v16`…`v20`).
 2. Prefer repository patterns + `skills/odoo-invariants.md`; do not invent app XML IDs.
-3. Prefer `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.implementation_brief` / `security`) for models/XML IDs/workflows.
-4. If MCP unavailable: Read `skills/odoo-invariants.md`, then at most **one** matching file under `skills/odoo-functional/`.
+3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.implementation_brief` / `security`).
+4. When mcp-code unavailable: Read the matching file under `skills/odoo-functional/` (full patterns kept for offline generation).

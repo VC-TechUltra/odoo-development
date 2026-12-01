@@ -1,6 +1,7 @@
-# Odoo 19 → 20 upgrade delta (thin)
+# Odoo 19 → 20 Migration Knowledge (thin)
 
-confirm APIs with mcp-code (v20); keep v19 ORM/view/security invariants
-
-Prefer `odoo.compact.compare_versions` with `from_version: v19`, `to_version: v20`.
-Offline: `skills/odoo-invariants.md` columns 19 and 20 only.
+1. State modules impacted
+2. Preserve XML IDs
+3. Apply invariants from `skills/odoo-invariants.md`
+4. Diff with mcp-code: `odoo.compact.compare_versions` v19→v20
+5. Patch incrementally; test multi-company + OWL assets

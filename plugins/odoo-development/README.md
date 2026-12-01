@@ -46,7 +46,7 @@ To re-enable the full Knowledge tool catalog, copy entries from `mcp.knowledge.d
 - `ODOO_MCP_CODE_URL` — primary codemode endpoint
 - `ODOO_MCP_URL` — optional full Knowledge endpoint
 
-**Without MCP:** The plugin works offline. Commands and skills fall back to one versioned skill file plus built-in Grep/Read. Do not load `-all` or every version file.
+**Without MCP:** The plugin works offline. Keep full `skills/` and `rules/` — agents must use versioned skill files and domain pattern libraries to generate correct code. Prefer one pinned version file; use `*-all.md` only as a last-resort cross-version survey. Do not delete or empty skills/rules to save tokens.
 
 ## MCP policy
 Prefer `odoo-codemode` for Odoo 18/19 Community and Enterprise research. Use slim rules for edit-time invariants (`attrs` removal, `company_ids` in `ir.rule`, `useService` import path, etc.).

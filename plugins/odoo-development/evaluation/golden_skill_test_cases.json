@@ -246,7 +246,7 @@
       "ground_truth": {
         "must_contain": ["sales_team.group_sale_salesman", "sales_team.group_sale_manager", "base.group_user"]
       },
-      "evaluation_criteria": "Must provide exact Sales group external IDs (via mcp-code or pinned security guide stub)."
+      "evaluation_criteria": "Must provide exact Sales group external IDs from security skills (mcp-code or odoo-security-guide)."
     },
     {
       "id": "TC-SEC-002",

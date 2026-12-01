@@ -5,9 +5,8 @@ description: odoo migration and version-routing guidance for version-specific mo
 
 # Odoo Migration
 
-## Router (token-first)
-1. Follow `skills/odoo-version-router.md`; pin source and target among **16–20**.
-2. Prefer slim `rules/odoo-upgrade.mdc` + `skills/odoo-invariants.md` matrix for stable break-change / syntax bullets.
-3. If need edition/source proof: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.compare_versions`).
-4. If MCP unavailable: Read **one** `skills/odoo-migration/odoo-version-knowledge-{version}.md` (never `-all`; v20 is thin).
-5. Preserve external IDs; migrate incrementally.
+## Router (token-first, offline-safe)
+1. Follow `skills/odoo-version-router.md` (pin target **16–20**; 14–15 supported via legacy skill files).
+2. Prefer `skills/odoo-invariants.md` for stable syntax deltas.
+3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` (`odoo.compact.compare_versions`).
+4. When mcp-code unavailable: Read `odoo-version-knowledge-{version}.md` and hop files `{from}-{to}.md`, plus `data-migration-patterns.md` / `odoo-editions.md`.

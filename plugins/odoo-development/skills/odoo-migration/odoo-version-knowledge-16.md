@@ -1,8 +1,42 @@
-# Odoo 16.0 Version Knowledge (thin)
+# Odoo 16 Version Knowledge
 
-Prefer `skills/odoo-invariants.md` matrix + `odoo-codemode` `odoo.compact.compare_versions`.
+Release: October 2022
 
-## Focus
-- Pin target `v16`; load only this file offline (never `-all`)
-- For upgrades, also Read `odoo-version-knowledge-{from}-{to}.md` if present
-- Confirm edition (CE/EE) and removed APIs via mcp-code before rewriting modules
+## New Features
+- Command class for x2many operations
+- @api.model_create_multi recommended
+
+## Python API
+```python
+from odoo import Command
+
+# Use Command class
+vals = {'line_ids': [Command.create({'name': 'Line'})]}
+
+# model_create_multi recommended
+@api.model_create_multi
+def create(self, vals_list):
+    return super().create(vals_list)
+```
+
+## XML Views
+- attrs DEPRECATED (still works, removed in v17)
+- states still works
+
+## Frontend
+- OWL 2.x introduced
+- Legacy JavaScript deprecated
+
+## Manifest Version
+```
+'version': '16.0.1.0.0'
+```
+
+## Migration from v15
+1. Adopt Command class for x2many
+2. Add @api.model_create_multi
+
+## Next Version (17)
+- attrs REMOVED
+- states REMOVED
+- @api.model_create_multi mandatory

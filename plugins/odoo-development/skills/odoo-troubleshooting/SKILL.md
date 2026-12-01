@@ -5,8 +5,8 @@ description: odoo troubleshooting patterns for tracebacks, runtime failures, xml
 
 # Odoo Troubleshooting
 
-## Router (token-first)
+## Router (token-first, offline-safe)
 1. Pin version **16–20**: `${ODOO_VERSION}` or nearest `__manifest__.py` (codemode `v16`…`v20`).
-2. Identify failing model / XML ID / dependency from the traceback first.
-3. Prefer `odoo-codemode` → `codemode_search` → `codemode_execute` to confirm source/schema before fixing.
-4. If MCP unavailable: Read `skills/odoo-invariants.md` for syntax, then `skills/odoo-troubleshooting/odoo-troubleshooting-guide.md` only.
+2. Read the traceback first; map to module/view/XML ID.
+3. When available: `odoo-codemode` → `codemode_search` → `codemode_execute` to confirm source/schema before fixing.
+4. When mcp-code unavailable: use `odoo-troubleshooting-guide.md`, `error-handling-patterns.md`, `logging-debugging-patterns.md`, `context-environment-patterns.md`.

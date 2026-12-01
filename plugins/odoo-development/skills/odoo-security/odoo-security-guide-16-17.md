@@ -1,6 +1,16 @@
-# Odoo 16 → 17 upgrade delta (thin)
+# Odoo 16 → 17 Security Migration
 
-attrs/states removed; prefer list; SQL() appears; create-multi mandatory
+## Changes
+- Enhanced multi-company support
+- allowed_company_ids in context
+- Same ACL patterns
 
-Prefer `odoo.compact.compare_versions` with `from_version: v16`, `to_version: v17`.
-Offline: `skills/odoo-invariants.md` columns 16 and 17 only.
+## New in v17+
+```python
+# Use allowed_company_ids in v17+
+domain = [('company_id', 'in', company_ids)]
+```
+
+## Checklist
+- [ ] Update multi-company rules to use allowed_company_ids
+- [ ] Test ACL permissions

@@ -1,6 +1,6 @@
-# Odoo 20.0 Model Patterns (thin)
+# Odoo 20.0 Model Patterns
 
-Prefer `skills/odoo-invariants.md` + `odoo-codemode` (`version: v20`) over large offline dumps.
+Prefer `skills/odoo-invariants.md` + `odoo-codemode` (`version: v20`) when available.
 
 ## Carry forward from v19 (stable)
 - `@api.model_create_multi` on `create`
@@ -8,11 +8,8 @@ Prefer `skills/odoo-invariants.md` + `odoo-codemode` (`version: v20`) over large
 - `_check_company_auto = True` / `check_company=True` when multi-company
 - Prefer `from odoo.tools import SQL` for raw SQL
 - No view `attrs`/`states`; prefer `<list>` / `list,form`
+- `ir.rule` company domain uses `company_ids`
 
-## v20 guidance
-- Pin mcp-code to `v20` before inventing fields, XML IDs, or ORM APIs
-- Use `odoo.compact.implementation_brief` / `field` / `method_overrides`
-- For 19→20 diffs: `odoo.compact.compare_versions` with `from_version: v19`, `to_version: v20`
-
-## Offline fallback
-If mcp-code is unavailable, Read `skills/odoo-backend/odoo-model-patterns-19.md` cautiously and re-verify before shipping.
+## Offline fallback (mcp-code down)
+Read full `odoo-model-patterns-19.md` patterns, then re-check any v20-only API before shipping.
+For cross-cutting ORM concepts also see `odoo-model-patterns-all.md` (last resort).
