@@ -42,7 +42,7 @@ Use `codemode_search` then `codemode_execute` for compact multi-step research (s
 To re-enable the full Knowledge tool catalog, copy entries from `mcp.knowledge.disabled.json.example` into `mcp.json` (or merge both servers). Prefer keeping only codemode active to reduce tool-schema token tax.
 
 **Plugin variables** (in `.cursor-plugin/plugin.json`):
-- `ODOO_VERSION` — target series (default `18`)
+- `ODOO_VERSION` — target series **16–20** primary (default `18`)
 - `ODOO_MCP_CODE_URL` — primary codemode endpoint
 - `ODOO_MCP_URL` — optional full Knowledge endpoint
 

@@ -27,10 +27,10 @@ Generate OWL components for Odoo frontend development.
 ### Step 1: Determine Version
 
 Detect from project (check __manifest__.py) or use ${ODOO_VERSION}:
-- 14.0 (Legacy JS, no OWL)
-- 15.0 (OWL 1.x)
+- 14.0 (Legacy JS, no OWL) — limited
+- 15.0 (OWL 1.x) — limited
 - 16.0-18.0 (OWL 2.x)
-- 19.0+ (OWL 3.x)
+- 19.0-20.0 (OWL 3.x-era; confirm with mcp-code)
 
 ### Step 2: Prefer local rules, then skill or codemode
 

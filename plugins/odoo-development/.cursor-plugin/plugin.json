@@ -1,7 +1,7 @@
 {
   "name": "odoo-development",
   "version": "1.1.0",
-  "description": "odoo development plugin for cursor with focused skills, commands, rules, hooks, and mcp-code-first workflows for odoo 18 and 19 community and enterprise.",
+  "description": "odoo development plugin for cursor with focused skills, commands, rules, hooks, and mcp-code-first workflows for odoo 16-20 community and enterprise.",
   "author": {
     "name": "TechUltra Solutions Pvt Ltd"
   },
@@ -17,7 +17,7 @@
   "logo": "./assets/logo.svg",
   "variables": {
     "ODOO_VERSION": {
-      "description": "Target Odoo version (14-19). Auto-detected from nearest __manifest__.py or defaults to 18.",
+      "description": "Target Odoo version (16-20 primary; 14-15 limited). Auto-detected from nearest __manifest__.py or defaults to 18.",
       "default": "18"
     },
     "ODOO_MCP_CODE_URL": {

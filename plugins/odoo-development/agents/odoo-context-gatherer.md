@@ -206,6 +206,11 @@ Return a structured context document in this EXACT format:
 - `groups_id` cannot be set in `res.users.create()`
 - OWL 3.x patterns
 
+### Odoo 20
+- Carry forward v19 stable syntax (`Command`, create-multi, no `attrs`, `company_ids` in rules, `useService` from `@web/core/utils/hooks`)
+- Prefer mcp-code pinned to `v20` for schema/XML IDs and 19→20 diffs (`compare_versions`)
+- See thin files `*-20.md` / `skills/odoo-invariants.md`
+
 ## EXAMPLE EXECUTION
 
 **Input:** "Create a computed field for total amount" (version: 18.0)

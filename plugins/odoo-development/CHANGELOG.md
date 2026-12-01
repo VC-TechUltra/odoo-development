@@ -3,8 +3,9 @@
 ## 1.1.0
 - MCP-code-first: active `odoo-codemode` (`/mcp-code`); full `odoo-knowledge` (`/mcp`) disabled by default
 - Slim rules/skills routers; stable invariants verified via codemode (company_ids, useService import)
-- Added `skills/odoo-invariants.md` micro cheat-sheet verified on **v16–v19** (company_ids, useService, SQL from v17+, list/attrs matrix)
-- Plugin vars: `ODOO_VERSION`, `ODOO_MCP_CODE_URL`, `ODOO_MCP_URL`
+- Added `skills/odoo-invariants.md` micro cheat-sheet verified on **v16–v20** (company_ids, useService, SQL from v17+, list/attrs matrix)
+- Added thin Odoo **20** offline hop files (`*-20.md`, `*-19-20.md`) — prefer mcp-code for v20 details
+- Plugin vars: `ODOO_VERSION` (16–20 primary), `ODOO_MCP_CODE_URL`, `ODOO_MCP_URL`
 
 ## 1.0.0
 - First Cursor marketplace-oriented build
